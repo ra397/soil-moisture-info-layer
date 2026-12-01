@@ -9,3 +9,53 @@ body {
     width: 100vw;
     height: 100vh;
 }
+
+#player {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 1;
+}
+
+/* Soil moisture station tags */
+
+.sm-tag {
+    --tag-bg: #fff;
+    position: relative;
+    margin-bottom: 6px; /* room for the pointer */
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    white-space: nowrap;
+    cursor: default;
+}
+
+.sm-tag--nodata {
+    --tag-bg: #c9ced6;
+    color: #4a5160;
+}
+
+/* Legend */
+
+#legend {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    width: 200px;
+    padding: 0.5em 0.75em;
+    background: #fff;
+    outline: 1px solid #e2e5ea;
+    border-radius: 6px;
+    font: 12px system-ui, sans-serif;
+    color: #1d2330;
+}
+
+.legend-title { font-weight: 600; margin-bottom: 4px; }
+.legend-bar { display: flex; height: 10px; border-radius: 2px; overflow: hidden; }
+.legend-bar > span { flex: 1; }
+.legend-labels { display: flex; margin-top: 2px; color: #5a6170; }
+.legend-labels > span { flex: 1; text-align: center; }
+.legend-nodata { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: #5a6170; }
+.legend-nodata .sm-tag { margin-bottom: 0; }
+.legend-nodata .sm-tag::after { display: none; }

@@ -1,0 +1,78 @@
+/* Animation controls */
+
+.anim-controls {
+    display: grid;
+    flex-wrap: wrap;
+    grid-template-columns: auto auto auto 1fr;
+    gap: 0.5em;
+    padding: 0.5em 0.75em;
+    background: #fff;
+    outline: 1px solid #e2e5ea;
+    border-radius: 6px;
+    font-family: system-ui, sans-serif;
+}
+
+.anim-controls > :first-child {
+    grid-column: 1 / -1;
+}
+
+.anim-controls > :not(:first-child) {
+    flex: 1;
+}
+
+.ac-btn {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #1d2330;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.ac-btn:hover:not(:disabled) { background: #eef0f4; }
+.ac-btn:active:not(:disabled) { background: #dfe3ea; }
+.ac-btn:disabled { color: #b8bec8; cursor: not-allowed; }
+
+.ac-play {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #960000;
+    color: #fff;
+}
+
+.ac-play:hover:not(:disabled) { background: #7a0000; }
+.ac-play:active:not(:disabled) { background: #5c0000; }
+.ac-play:disabled { background: #e2e5ea; color: #fff; }
+
+.ac-btn:focus-visible,
+.ac-slider:focus-visible {
+    outline: 2px solid #960000;
+    outline-offset: 2px;
+}
+
+.ac-slider {
+    flex: 1 1 160px;
+    accent-color: #960000;
+    cursor: pointer;
+}
+
+.ac-slider:disabled { cursor: not-allowed; }
+
+.ac-text {
+    width: 10ch;
+    border-radius: 6px;
+    font: 12px ui-monospace, Menlo, Consolas, monospace;
+    text-align: center;
+    white-space: nowrap;
+
+    display: flex;
+    align-items: center;
+}
+
+/* Small screens: slider gets its own row */
+@media (max-width: 480px) {
+    .ac-slider { order: 1; flex-basis: 100%; }
+}
